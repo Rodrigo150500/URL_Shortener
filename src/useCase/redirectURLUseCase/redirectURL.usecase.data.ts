@@ -26,3 +26,36 @@ export function notFound(){
     }
 
 }
+
+//----------------------------------------------------------
+
+export function setupIntegrationTest(){
+
+    const shortURL = "http://192.168.0.5:3450/api/t-dsa"
+    const originalURL = "https://snyk.io/pt-BR/blog/secure-javascript-url-validation/"
+
+    return {
+        shortURL, originalURL
+    }
+}   
+
+export function redirectSuccessfullyIntegration(){
+
+    const shortURL = "t-dsa"
+    const originalURL = "https://snyk.io/pt-BR/blog/secure-javascript-url-validation/"
+
+    return {
+        shortURL, originalURL
+    }
+
+}
+
+export function notFoundIntegration(){
+
+    const shortURL = "ABC123"
+
+    return {
+        shortURL
+    }
+
+}
