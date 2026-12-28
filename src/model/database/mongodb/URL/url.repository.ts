@@ -35,7 +35,7 @@ export class URLRepository implements IURLRepository{
     async deleteByShortURL(data: DeleteByShortURLParams):Promise<void>{
 
         await this.connection.deleteOne({
-            shortURL: data.shortURL
+            originalURL: data.originalURL
         })
         
     }

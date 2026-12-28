@@ -21,7 +21,7 @@ describe("Test URL method repository with database", ()=>{
     afterEach(async ()=>{
 
         await repository.deleteByShortURL({
-            shortURL: shortURLData
+            originalURL: originalURLData
         })
 
     })
@@ -41,5 +41,6 @@ describe("Test URL method repository with database", ()=>{
         expect(response).toMatchObject(expectResponseDocument)
 
     })
+
 
 })
