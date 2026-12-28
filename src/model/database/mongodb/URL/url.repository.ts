@@ -18,29 +18,21 @@ export class URLRepository implements IURLRepository{
         })
     }
 
-    async getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse>{
+    async getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse | null>{
         
         const response = await this.connection.findOne({
             shortURL:data.shortURL
         })
 
-        if(!response){
-            throw new Error("URL not found")
-        }
-        
         return response
 
     }
 
-    async getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse>{
+    async getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse| null>{
 
         const response = await this.connection.findOne({
             originalURL:data.originalURL
         })
-
-        if(!response){
-            throw new Error("URL not found")
-        }
         
         return response
     }

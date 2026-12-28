@@ -12,6 +12,6 @@ export type GetURLByShortURLResponse = Document
 
 export type GetURLByOriginalURLParams =  Omit<Document, "shortURL" | "createdAt">
 
-export type GetURLByOriginalURLResponse = Document
+export type GetURLByOriginalURLResponse = Document | null
 
 export type DeleteByShortURLParams = Omit<Document, "shortURL" | "createdAt">

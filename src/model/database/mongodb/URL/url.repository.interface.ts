@@ -4,9 +4,9 @@ export interface IURLRepository{
 
     create(data: CreateParams): Promise<void>
 
-    getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse>
+    getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse | null>
 
-    getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse>
+    getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse | null>
     
     deleteByShortURL(data: DeleteByShortURLParams):Promise<void>      
     

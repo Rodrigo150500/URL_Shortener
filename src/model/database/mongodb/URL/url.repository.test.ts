@@ -10,7 +10,7 @@ describe("Test URL method repository with database", ()=>{
 
     beforeEach(()=>{
         
-        const settings = new Settings("URLShortener")
+        const settings = new Settings()
         settings.connect()
 
         const connection = settings.getConnection()
