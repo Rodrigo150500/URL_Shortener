@@ -10,7 +10,7 @@ describe("Test create short URL use case", ()=>{
         create: vi.fn(),
         getURLByShortURL: vi.fn(),
         getURLByOriginalURL: vi.fn(),
-        deleteByShortURL: vi.fn()      
+        deleteByOriginalURL: vi.fn()      
     }
 
     beforeEach(()=>{

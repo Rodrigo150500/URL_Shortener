@@ -20,7 +20,7 @@ describe("Test URL method repository with database", ()=>{
 
     afterEach(async ()=>{
 
-        await repository.deleteByShortURL({
+        await repository.deleteByOriginalURL({
             originalURL: originalURLData
         })
 

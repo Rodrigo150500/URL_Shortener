@@ -19,7 +19,7 @@ export class RedirectURLUseCase implements IRedirectURLUseCase{
     async handle(shortURL: string): Promise<string>{
 
         const formattedShortURL = `http://${this.host}:${this.port}/api/${shortURL}`
-
+        
         const urlData = await this.getOriginalURL(formattedShortURL)
 
         const originalURL = urlData.originalURL
@@ -35,7 +35,6 @@ export class RedirectURLUseCase implements IRedirectURLUseCase{
         if(!response){
             throw new NotFoundError("Not found")
         }
-
         return response
 
     }
