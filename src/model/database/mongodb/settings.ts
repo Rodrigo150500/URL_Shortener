@@ -8,25 +8,22 @@ export class Settings {
     user: string
     password: string
     stringConnection: string
-    database: string
     clientConnection: MongoClient | undefined
 
-    constructor(database: string){
+    constructor(){
         this.host = process.env.HOST!
         this.port = process.env.PORT!
         this.user = process.env.USER_MONGO!
         this.password = process.env.PASSWORD!
         this.stringConnection = ""
-        this.database = database
         this.clientConnection = undefined
     }
 
 
     async connect() {
-        this.stringConnection=`mongodb://${this.user}:${this.password}@${this.host}:${this.port}/${this.database}?authSource=admin`
+        this.stringConnection=`mongodb://${this.user}:${this.password}@${this.host}:${this.port}/URLShortener?authSource=admin`
 
         this.clientConnection = new MongoClient(this.stringConnection)
-
         await this.clientConnection.connect()
     }
 
@@ -36,9 +33,8 @@ export class Settings {
             throw new Error("Error connection")
         }
 
-        return this.clientConnection.db(this.database)
+        return this.clientConnection.db("URLShortener")
     }
-
-
 }
 
+export const dbSettings = new Settings()
