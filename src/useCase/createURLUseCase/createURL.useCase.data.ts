@@ -1,4 +1,5 @@
 import { expect }from 'vitest'
+import { expectResponseDocument } from '../../model/database/mongodb/URL/url.repository.data'
 export function createURLShortSuccessfully(){
 
     const originalURL = "www.google.com.br"
@@ -40,4 +41,46 @@ export function returnURlAlredyExists(){
         getURLByOriginalURLValue
     }
 
+}
+
+//---------------------------------------------
+export function setupIntegrationTest(){
+
+    const originalURL = "https://miro.com/app/board/uXjVE__vgjc=/"
+
+    return {originalURL}
+
+}
+
+export function createURLShortSuccessfullyIntegration(){
+
+    const originalURL = "https://miro.com/app/board/uXjVE__vgjc=/"
+
+    const expectReponse = {
+        operation: "Insert",
+        count: 1,
+        attributes:{
+            originalURL,
+            shortURL: expect.any(String),
+        }
+    }
+
+    return {
+        originalURL, expectReponse
+    }
+}
+
+export function existingURLIntegration(){
+
+    const originalURL = "https://miro.com/app/board/uXjVE__vgjc=/"
+
+    const expectResponse = {
+        originalURL,
+        shortURL: expect.any(String),
+        createdAt: expect.any(Date)
+    }
+
+    return {
+        originalURL, expectResponse
+    }
 }

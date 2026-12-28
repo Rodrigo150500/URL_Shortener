@@ -61,7 +61,7 @@ export class CreateURLUseCase implements ICreateURLUseCase{
             count: 1,
             attributes:{
                 originalURL: data.originalURL,
-                shortURL: data.shortURL
+                shortURL: data.shortURL,
             }
         }
     }
