@@ -9,6 +9,7 @@ router.post("/shorten", validationURL, async (req, res) => (await createURLCompo
 
 router.get("/:shortURL", async (req, res) => ((await redirectURLComposer()).handle(req, res)))
 
+
 export {
     router as URLRoutes
 }

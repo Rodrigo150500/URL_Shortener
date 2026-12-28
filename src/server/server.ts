@@ -1,6 +1,7 @@
 import  express from "express";
 import { URLRoutes } from "../routes/urlRoutes/url.routes";
 import { dbSettings } from "../model/database/mongodb/settings";
+import { errorHandler } from "../middleware/errorHandler.middleware";
 
 async function bootstrap(){
 
@@ -22,9 +23,12 @@ async function bootstrap(){
     
     app.use("/api", URLRoutes)
     
+    app.use(errorHandler)
+
     app.listen(3450, ()=> {
         console.log("Server is running on port 3450")
     })
+
 
 }
 

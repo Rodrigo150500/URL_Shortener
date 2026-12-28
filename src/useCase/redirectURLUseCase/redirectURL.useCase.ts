@@ -1,3 +1,4 @@
+import { NotFoundError } from "../../errors/notFound.error";
 import { IURLRepository } from "../../model/database/mongodb/URL/url.repository.interface";
 import { IRedirectURLUseCase } from "./redirectURL.useCase.interface";
 
@@ -32,7 +33,7 @@ export class RedirectURLUseCase implements IRedirectURLUseCase{
         const response = await this.repository.getURLByShortURL({shortURL})
         
         if(!response){
-            throw new Error("URL not found")
+            throw new NotFoundError("Not found")
         }
 
         return response

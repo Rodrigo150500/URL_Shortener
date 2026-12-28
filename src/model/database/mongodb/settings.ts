@@ -1,5 +1,6 @@
 import {MongoClient} from "mongodb"
 import "dotenv/config";
+import { InternalServerError } from "../../../errors/internalServer.error";
 
 export class Settings {
 
@@ -30,7 +31,7 @@ export class Settings {
     getConnection(){
 
         if(this.clientConnection == undefined){
-            throw new Error("Error connection")
+            throw new InternalServerError("Internal Server Error")
         }
 
         return this.clientConnection.db("URLShortener")
