@@ -8,6 +8,6 @@ export interface IURLRepository{
 
     getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse | null>
     
-    deleteByShortURL(data: DeleteByShortURLParams):Promise<void>      
+    deleteByOriginalURL(data: DeleteByShortURLParams):Promise<void>      
     
 }

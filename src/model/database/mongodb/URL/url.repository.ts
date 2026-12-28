@@ -18,7 +18,7 @@ export class URLRepository implements IURLRepository{
         })
     }
 
-    async getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse | null>{
+    async getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse>{
         
         const response = await this.connection.findOne({
             shortURL:data.shortURL
@@ -28,7 +28,7 @@ export class URLRepository implements IURLRepository{
 
     }
 
-    async getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse| null>{
+    async getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse>{
 
         const response = await this.connection.findOne({
             originalURL:data.originalURL
@@ -37,7 +37,7 @@ export class URLRepository implements IURLRepository{
         return response
     }
 
-    async deleteByShortURL(data: DeleteByShortURLParams):Promise<void>{
+    async deleteByOriginalURL(data: DeleteByShortURLParams):Promise<void>{
 
         await this.connection.deleteOne({
             originalURL: data.originalURL

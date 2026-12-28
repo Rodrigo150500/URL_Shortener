@@ -2,14 +2,30 @@ import  express from "express";
 import { URLRoutes } from "../routes/urlRoutes/url.routes";
 import { dbSettings } from "../model/database/mongodb/settings";
 
-const app = express()
+async function bootstrap(){
 
-dbSettings.connect()
+    const app = express()
+    
+    await dbSettings.connect()
 
-app.use(express.json())
+    await dbSettings.getConnection().collection("links").createIndex(
+        { shortURL: 1 },
+        { unique: true }
+    )
 
-app.use("/api", URLRoutes)
+    await dbSettings.getConnection().collection("links").createIndex(
+        { originalURL: 1 },
+        { unique: true }
+    )
+    
+    app.use(express.json())
+    
+    app.use("/api", URLRoutes)
+    
+    app.listen(3450, ()=> {
+        console.log("Server is running on port 3450")
+    })
 
-app.listen(3450, ()=> {
-    console.log("Server is running on port 3450")
-})
+}
+
+bootstrap()
