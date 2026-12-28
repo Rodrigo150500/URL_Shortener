@@ -32,8 +32,8 @@ export class CreateURLUseCase implements ICreateURLUseCase{
 
     private async isInDatabase(originalURL: string): Promise<GetURLByOriginalURLResponse>{
 
-        const response = await this.repository.getURLByOriginalURL({originalURL})
-
+        const response = await this.repository.getURLByOriginalURL({originalURL})                   
+        
         return response
 
     }
@@ -44,7 +44,7 @@ export class CreateURLUseCase implements ICreateURLUseCase{
 
         while(true){
 
-            let shortURL = `${hostname}/${nanoid(7)}`
+            let shortURL = `http://${hostname}/${nanoid(7)}`
 
             const response = await this.repository.getURLByShortURL({shortURL})
 
