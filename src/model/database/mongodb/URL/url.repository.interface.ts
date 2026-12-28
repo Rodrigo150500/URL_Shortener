@@ -1,4 +1,4 @@
-import { CreateParams, DeleteByShortURLParams, GetURLByShortURLParams, GetURLByShortURLResponse } from "./url.repository.props";
+import { CreateParams, DeleteByShortURLParams, GetURLByOriginalURLParams, GetURLByOriginalURLResponse, GetURLByShortURLParams, GetURLByShortURLResponse } from "./url.repository.props";
 
 export interface IURLRepository{
 
@@ -6,6 +6,8 @@ export interface IURLRepository{
 
     getURLByShortURL(data: GetURLByShortURLParams):Promise<GetURLByShortURLResponse>
 
+    getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse>
+    
     deleteByShortURL(data: DeleteByShortURLParams):Promise<void>      
     
 }

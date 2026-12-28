@@ -8,6 +8,10 @@ export type CreateParams = Omit<Document, "createdAt">
 
 export type GetURLByShortURLParams = Omit<Document, "originalURL" | "createdAt">
 
-export type DeleteByShortURLParams = Omit<Document, "shortURL" | "createdAt">
-
 export type GetURLByShortURLResponse = Document
+
+export type GetURLByOriginalURLParams =  Omit<Document, "shortURL" | "createdAt">
+
+export type GetURLByOriginalURLResponse = Document
+
+export type DeleteByShortURLParams = Omit<Document, "shortURL" | "createdAt">

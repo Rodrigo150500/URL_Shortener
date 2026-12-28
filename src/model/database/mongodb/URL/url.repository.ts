@@ -1,5 +1,5 @@
 import type { Collection, Db } from "mongodb";
-import { CreateParams, DeleteByShortURLParams, Document, GetURLByShortURLParams, GetURLByShortURLResponse } from "./url.repository.props";
+import { CreateParams, DeleteByShortURLParams, Document, GetURLByOriginalURLParams, GetURLByOriginalURLResponse, GetURLByShortURLParams, GetURLByShortURLResponse } from "./url.repository.props";
 import { IURLRepository } from "./url.repository.interface";
 
 export class URLRepository implements IURLRepository{
@@ -30,6 +30,19 @@ export class URLRepository implements IURLRepository{
         
         return response
 
+    }
+
+    async getURLByOriginalURL(data: GetURLByOriginalURLParams): Promise<GetURLByOriginalURLResponse>{
+
+        const response = await this.connection.findOne({
+            originalURL:data.originalURL
+        })
+
+        if(!response){
+            throw new Error("URL not found")
+        }
+        
+        return response
     }
 
     async deleteByShortURL(data: DeleteByShortURLParams):Promise<void>{
