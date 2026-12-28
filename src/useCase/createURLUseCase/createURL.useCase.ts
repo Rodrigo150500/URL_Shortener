@@ -41,10 +41,10 @@ export class CreateURLUseCase implements ICreateURLUseCase{
     private async createShortURL(): Promise<string>{
 
         const hostname = process.env.HOST
-
+        const port = process.env.PORT_SERVER
         while(true){
 
-            let shortURL = `http://${hostname}/${nanoid(7)}`
+            let shortURL = `http://${hostname}:${port}/api/${nanoid(7)}`
 
             const response = await this.repository.getURLByShortURL({shortURL})
 
