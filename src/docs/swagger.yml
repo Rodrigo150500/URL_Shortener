@@ -1,0 +1,90 @@
+openapi: 3.0.0
+
+info:
+  title: URL Shortener API
+  version: 1.0.0
+  description: API de encurtamento de URL
+
+servers:
+  - url: http://192.168.0.5:3450
+
+tags:
+  - name: URLs
+    description: Operações relacionadas às URLs
+
+paths:
+
+  #Criar URL curta
+  /api/shorten:
+    post:
+      summary: Criar URL curta
+      tags:
+        - URLs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateURL"
+      responses:
+        "201":
+          description: URL criada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#components/schemas/CreateURLResponse"
+        "400":
+          description: Dados inválidos
+
+  /api/{shortcode}:
+    get:
+      summary: Redirecionar o link
+      tags:
+        - URLs
+      parameters:
+        - name: shortcode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "302":
+          description: URL encontrada
+          headers:
+            Location:
+              description: Endereço original da URL
+              schema:
+                type: string
+                format: uri
+        "404":
+          description: URL não encontrada
+
+components:
+  schemas:
+    CreateURL:
+      type: object
+      required:
+        - originalURL
+      properties:
+        originalURL:
+          type: string
+          example: http://google.com
+    
+    CreateURLResponse:
+      type: object
+      properties:
+        operation:
+          type: string
+          example: Insert
+        count:
+          type: number
+          example: 1
+        attributes:
+          type: object
+          properties:
+            originalURL:
+              type: string
+              example: http://localhost:3450/api/as51s
+            shortURL:
+              type: string
+              example: https://mail.google.com/mail/u/0/#inbox
