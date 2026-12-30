@@ -5,7 +5,7 @@ describe("Test settings connection to MongoDB", ()=>{
 
     test("Testing connection successfully", async ()=>{
 
-        const settings = new Settings("URLShortener")
+        const settings = new Settings()
 
         await settings.connect()
 

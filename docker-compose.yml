@@ -1,0 +1,30 @@
+
+services:
+  mongodb:
+    image: mongo:8.0.13
+    container_name: url-shortener-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: 123456
+    volumes:
+      - mongodb_data:/data/db
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: url-shortener
+    restart: unless-stopped
+    ports:
+      - "3450:3450"
+    env_file:
+      - .env
+    environment:
+      HOST: mongodb
+      PORT: 27017
+    depends_on:
+      - mongodb
+
+volumes:
+  mongodb_data:

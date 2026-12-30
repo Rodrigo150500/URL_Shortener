@@ -40,7 +40,7 @@ async function bootstrap(){
     
     app.use(errorHandler)
 
-    app.listen(3450, ()=> {
+    app.listen(3450, "0.0.0.0", ()=> {
         console.log("Server is running on port 3450")
     })
 

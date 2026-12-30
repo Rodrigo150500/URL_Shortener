@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --watch src --ext ts --exec tsx src/server/server.ts",
-    "start": "npx tsx src/server/server.ts"
+      "start:dev": "nodemon --watch src --ext ts --exec tsx src/server/server.ts",
+      "build": "tsc",
+      "start": "node dist/server/server.js"
   },
   "keywords": [],
   "author": "",
@@ -27,6 +27,7 @@
     "@types/swagger-ui-express": "^4.1.8",
     "@types/yamljs": "^0.2.34",
     "nodemon": "^3.1.14",
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }
