@@ -27,15 +27,16 @@ The application allows users to submit long URLs and generate unique short links
 - **Language:** TypeScript
 - **Framework:** Express.js
 - **Database:** MongoDB
-- **Containerization:** Docker
+- **Containerization:** Docker and Docker Compose
 - **API Documentation:** Swagger
 - **Testing:** Vitest
 
 ## Requirements
 
-- Node.js >= 24.14.0
+- Node.js >= 24.14.0 (for local execution)
 - npm
-- Docker (required if running MongoDB locally through a container)
+- Docker
+- Docker Compose
 
 ## Getting Started
 
@@ -47,13 +48,7 @@ git clone https://github.com/Rodrigo150500/URL_Shortener.git
 cd URL_Shortener
 ```
 
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Configure environment variables
+### 2. Configure environment variables
 
 Create a `.env` file in the project root directory.
 
@@ -61,7 +56,95 @@ Use the provided environment example file as a reference.
 
 Make sure to configure the MongoDB credentials and connection settings.
 
-### 4. Start MongoDB using Docker
+---
+
+## Running with Docker Compose (Recommended)
+
+Docker Compose allows you to start the API and MongoDB database together, without manually creating and configuring each container.
+
+### 1. Build and start the containers
+
+From the project root directory, run:
+
+```bash
+docker compose up -d --build
+```
+
+This command will:
+
+- Build the API image using the Dockerfile.
+- Start the MongoDB container.
+- Start the API container.
+- Create the required Docker network automatically.
+- Create a persistent volume for MongoDB data.
+
+### 2. Check the containers
+
+To check whether the containers are running:
+
+```bash
+docker compose ps
+```
+
+### 3. Check application logs
+
+To follow the API logs:
+
+```bash
+docker compose logs -f api
+```
+
+To follow MongoDB logs:
+
+```bash
+docker compose logs -f mongodb
+```
+
+### 4. Access the application
+
+Once the containers are running, the API will be available at:
+
+```text
+http://localhost:3450
+```
+
+Swagger documentation:
+
+```text
+http://localhost:3450/docs
+```
+
+### 5. Stop the containers
+
+To stop and remove the containers and the Compose network:
+
+```bash
+docker compose down
+```
+
+**Note:** MongoDB data is stored in a Docker volume, so stopping or removing the containers will not delete the database.
+
+To remove the containers and the persistent volume as well:
+
+```bash
+docker compose down -v
+```
+
+**Warning:** The `-v` option deletes the MongoDB volume and its stored data.
+
+---
+
+## Running Manually
+
+Alternatively, you can run the API and MongoDB separately.
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Start MongoDB using Docker
 
 Run the following command to create a MongoDB container with persistent storage:
 
@@ -77,7 +160,7 @@ docker run -d \
 
 **Important:** The MongoDB username and password must match the credentials configured in your `.env` file.
 
-### 5. Start the application
+### 3. Start the application
 
 ```bash
 npm run start
